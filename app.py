@@ -255,7 +255,7 @@ try:
   answer = response.choices[0].message.content
 except Exception:
   answer = "Couldn't reach the AI."
-    return {"question": question, "answer": answer, "error": error, "found": found}
+return {"question": question, "answer": answer, "error": error, "found": found}
 
 
 def match_percent(distance):
