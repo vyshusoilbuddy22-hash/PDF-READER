@@ -246,14 +246,15 @@ Notes:
 {notes}
 
 Question: {question}"""
-    try:
-ai = Groq(api_key=st.secrets["GROQ_API_KEY"])        response = ai.chat.completions.create(
-            model="openai/gpt-oss-20b",
-            messages=[{"role": "user", "content": prompt}]
-        )
-        answer, error = response.choices[0].message.content, False
-    except Exception:
-        answer, error = "Couldn't reach the AI. Check that your Groq API key is pasted correctly at the top of the file.", True
+try:
+  ai = Groq(api_key=st.secrets["GROQ_API_KEY"])
+  response = ai.chat.completions.create(
+      model="openai/gpt-oss-20b",
+      messages=[{"role": "user", "content": prompt}],
+  )
+  answer = response.choices[0].message.content
+except Exception:
+  answer = "Couldn't reach the AI."
     return {"question": question, "answer": answer, "error": error, "found": found}
 
 
